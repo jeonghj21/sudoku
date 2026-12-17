@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.sudoku",
+  "appName": "수도쿠",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
