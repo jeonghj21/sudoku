@@ -48,8 +48,11 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
 
+      - name: Rename APK
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/app-sudoku.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sudoku-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: app-sudoku
+          path: android/app/build/outputs/apk/debug/app-sudoku.apk
