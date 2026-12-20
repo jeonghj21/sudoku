@@ -37,12 +37,27 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x android/gradlew
 
+      - name: Bump versionCode
+        run: |
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+
+      - name: Restore fixed debug keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          echo "$KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
 
+      - name: Rename APK
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/app-sudoku.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sudoku-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: app-sudoku
+          path: android/app/build/outputs/apk/debug/app-sudoku.apk
