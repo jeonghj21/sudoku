@@ -1,4 +1,5 @@
 name: Build Android APK
+run-name: "수도쿠 APK 빌드 #${{ github.run_number }}"
 
 on:
   push:
